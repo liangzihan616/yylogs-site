@@ -5,6 +5,9 @@
 - `index.html`：首页和交互报告预览。
 - `report.html`：独立战斗报告；使用 `report-layout.js`、`dashboard.js` 和 `sample-data.js`。
 - `changelog.html`：正式公告中的版本历史。
-- `download.html`：正式 QQ 群文件下载入口。
+- `download.html`：下载仓库和 QQ 群文件入口。
+- `downloads.json`：`download_page` 是网页「打开下载仓库」链接；`asset_base_url` 是客户端的备用 HTTPS 文件目录，须以 `/` 结尾，且不带查询参数。默认都指向 GitHub Release。
 - `styles.css`、`site.js`：响应布局、导航与玻璃光效；支持系统减少动态效果设置。
 - `assets/`：正式软件图标、Inter 字体及其许可。
+
+切换备用仓库时，把同一发布的签名清单 `YYLOGS_Packet_Update.json`、对应完整安装包和可选增量包原样放入新的公开目录，文件名须与签名清单一致。先核对新地址可匿名下载，再更新 `downloads.json` 的两项地址。`download_page` 可以是新仓库的下载列表或完整安装包直接链接；`asset_base_url` 要使用能直接下载文件的目录。
