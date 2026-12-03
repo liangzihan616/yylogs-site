@@ -6,8 +6,8 @@
 - `report.html`：独立战斗报告；使用 `report-layout.js`、`dashboard.js` 和 `sample-data.js`。
 - `changelog.html`：正式公告中的版本历史。
 - `download.html`：1.84 r5 安装包的 GH‑Proxy、GitHub 直连和 QQ 群文件入口。
-- `downloads.json`：`download_page` 配置网页安装包按钮，目前是 GitHub Release 附件的 GH‑Proxy 自建节点 IPv4（`cdn.gh-proxy.org`）直链；`asset_base_url` 是客户端的备用 HTTPS 文件目录，须以 `/` 结尾，且不带查询参数。
+- `downloads.json`：`download_page` 配置网页安装包按钮，`asset_base_url` 配置新客户端优先使用的文件目录，两项当前均走 GH‑Proxy 自建节点 IPv4（`cdn.gh-proxy.org`）。客户端在检查和下载时各读取一次配置，官网线路不可用时回退到内置 GH‑Proxy 和 GitHub 直连。
 - `styles.css`、`site.js`：响应布局、导航与玻璃光效；支持系统减少动态效果设置。
 - `assets/`：正式软件图标、Inter 字体及其许可。
 
-切换备用仓库时，把同一发布的签名清单 `YYLOGS_Packet_Update.json`、对应完整安装包和可选增量包原样放入新的公开目录，文件名须与签名清单一致。先核对新地址可匿名下载，再更新 `downloads.json` 的两项地址。`download_page` 使用完整安装包直链，换版本时同步修改首页和下载页里的默认链接和版本文案；`asset_base_url` 使用能直接下载文件的目录。
+只换客户端节点时，修改 `asset_base_url` 即可，使用以 `/` 结尾且没有查询或片段的 HTTPS 目录，也支持 GH‑Proxy 形式的 GitHub Release 目录。换仓库时，把同一发布的签名清单 `YYLOGS_Packet_Update.json`、对应完整安装包和可选增量包原样放入新目录，并核对新地址能匿名下载。若网页按钮也要切换，同步修改 `download_page` 及网页默认链接；换版本时同步更新版本文案。
