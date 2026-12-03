@@ -418,6 +418,8 @@ body {
 .button-quiet:hover .icon { translate: 3px 0; }
 .button-primary:hover .icon { translate: 0 2px; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.hero-download-copy { display: grid; gap: 3px; line-height: 1.1; text-align: left; }
+.hero-download-copy small { font-size: 11px; font-weight: 500; }
 
 .hero { min-height: 390px; }
 .hero-content, .subpage-heading { animation: glide-in 480ms cubic-bezier(.2,.7,.24,1) both; }
