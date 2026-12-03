@@ -5,7 +5,7 @@
 - `index.html`：首页、安装包直链和交互报告预览。
 - `report.html`：独立战斗报告；使用 `report-layout.js`、`dashboard.js` 和 `sample-data.js`。
 - `changelog.html`：正式公告中的版本历史。
-- `download.html`：1.84 r5 安装包的 GH‑Proxy 直链与 QQ 群文件入口。
+- `download.html`：1.84 r5 安装包的 GH‑Proxy、GitHub 直连和 QQ 群文件入口。
 - `downloads.json`：`download_page` 配置网页安装包按钮，目前是 GitHub Release 附件的 GH‑Proxy 直链；`asset_base_url` 是客户端的备用 HTTPS 文件目录，须以 `/` 结尾，且不带查询参数。
 - `styles.css`、`site.js`：响应布局、导航与玻璃光效；支持系统减少动态效果设置。
 - `assets/`：正式软件图标、Inter 字体及其许可。
