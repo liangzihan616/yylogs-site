@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F5F9FF">
-  <meta name="description" content="匿名化的沉棺泊梦战斗报告，支持 Boss Debuff、队员 Buff 与 DPS 曲线回看。">
+  <meta name="description" content="YYLOGS 虚构战斗演示，支持回看目标减益、队员 Buff 与 DPS 曲线。">
   <title>战斗报告 — YYLOGS</title>
   <link rel="icon" href="assets/yylogs.ico" type="image/x-icon">
-  <link rel="stylesheet" href="styles.css">
-  <script src="sample-data.js" defer></script>
-  <script src="report-layout.js" defer></script>
-  <script src="dashboard.js" defer></script>
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=combat-demo-2">
+  <script src="sample-data.js?v=combat-demo-2" defer></script>
+  <script src="report-layout.js?v=combat-demo-2" defer></script>
+  <script src="dashboard.js?v=combat-demo-2" defer></script>
+  <script src="site.js?v=combat-demo-2" defer></script>
 </head>
 <body>
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -51,11 +51,11 @@
       </nav>
     </div>
   </header>
-  <main id="main" tabindex="-1">
+  <main id="main" class="report-page" tabindex="-1">
     <header class="shell subpage-heading report-heading">
       <p class="eyebrow"><span></span> COMBAT REPORT</p>
       <h1>战斗报告</h1>
-      <p>拖动回放时间，查看寄棺主的减益和队员的 Buff 覆盖；也可以对比输出曲线与技能伤害。</p>
+      <p>播放或拖动时间轴，观察目标血量、减益和队员 Buff 如何变化，也可以对比输出曲线与技能伤害。</p>
     </header>
     <div class="shell report" id="report-content"></div>
     <noscript><p class="shell glass noscript">启用 JavaScript 以查看交互式战斗报告。</p></noscript>

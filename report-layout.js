@@ -1,8 +1,8 @@
 document.getElementById("report-content").innerHTML = `
 <section class="overview" id="combat" aria-labelledby="overview-title">
         <div class="section-heading">
-          <div><p class="section-kicker">COMBAT OVERVIEW</p><h2 id="overview-title">副本战斗总览</h2><p class="encounter-name">沉棺泊梦 <span>／</span> 寄棺主 <strong>已击败</strong></p></div>
-          <p class="sample-badge"><span></span> 真实记录 · 已匿名</p>
+          <div><p class="section-kicker">COMBAT OVERVIEW</p><h2 id="overview-title">战斗总览</h2><p class="encounter-name">技能与 Buff 采用游戏内名称</p></div>
+          <p class="sample-badge"><span></span> 虚构战斗演示</p>
         </div>
         <div class="stat-grid">
           <article class="stat glass">
@@ -16,14 +16,14 @@ document.getElementById("report-content").innerHTML = `
             <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
             <h3>战斗时长</h3>
             <p class="stat-value">—</p>
-            <p class="stat-note">进战至记录结束</p>
+            <p class="stat-note">从开战到目标被击败</p>
             
           </article>
           <article class="stat glass">
             <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span>
-            <h3>Boss 剩余血量</h3>
-            <p class="stat-value">—</p>
-            <p class="stat-note">最后一次有效采样</p>
+            <h3>目标剩余血量</h3>
+            <p class="stat-value"><span id="replay-hp">—</span> <small>%</small></p>
+            <p class="stat-note">随回放时间变化</p>
             <svg viewBox="0 0 102 42" class="sparkline" id="hp-trend" aria-hidden="true"></svg>
           </article>
           <article class="stat glass">
@@ -36,9 +36,9 @@ document.getElementById("report-content").innerHTML = `
         </div>
       </section>
 
-      <section class="glass replay-bar" aria-label="战斗快照">
-        <button class="icon-button replay-toggle" id="replay-toggle" type="button" aria-label="以 4 倍速播放战斗快照"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
-        <div class="replay-track"><label for="replay-clock">战斗快照 <small>· 4× 回放</small></label><input id="replay-clock" type="range" min="0" step="0.01" value="60"></div>
+      <section class="glass replay-bar" aria-label="战斗回放">
+        <button class="icon-button replay-toggle" id="replay-toggle" type="button" aria-label="以 4 倍速播放战斗"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+        <div class="replay-track"><label for="replay-clock">战斗回放 <small>· 4×</small></label><input id="replay-clock" type="range" min="0" step="0.01" value="0"></div>
         <span class="replay-time"><strong id="replay-time"></strong><span id="replay-end"></span></span>
       </section>
       <div class="buff-grid">
@@ -53,8 +53,8 @@ document.getElementById("report-content").innerHTML = `
 
         <section class="panel glass boss-panel" aria-labelledby="boss-title">
           <header class="panel-header">
-            <div class="heading-group"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span><div><h2 id="boss-title">Boss Debuff 状态</h2><p>按快照查看选定的减益</p></div></div>
-            <span class="soft-badge">观测剩余</span>
+            <div class="heading-group"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span><div><h2 id="boss-title">目标 Debuff 状态</h2><p>查看当前生效的减益</p></div></div>
+            <span class="soft-badge">剩余时间</span>
           </header>
           <ul class="boss-list" id="boss-list"></ul>
         </section>
@@ -62,7 +62,7 @@ document.getElementById("report-content").innerHTML = `
 
       <section class="panel glass dps-panel" id="players-dps" aria-labelledby="dps-title">
         <header class="panel-header chart-header">
-          <div class="heading-group"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg></span><div><h2 id="dps-title">玩家 DPS 曲线</h2><p>每 5 秒汇总一次已定位伤害，不含时间未知的结算伤害</p></div></div>
+          <div class="heading-group"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg></span><div><h2 id="dps-title">玩家 DPS 曲线</h2><p>每 5 秒统计平均 DPS，竖线标记当前回放时间</p></div></div>
           <div class="line-legend" id="line-legend" aria-label="可见玩家"></div>
         </header>
         <figure class="dps-figure">
@@ -83,7 +83,7 @@ document.getElementById("report-content").innerHTML = `
         </header>
         <div class="skill-layout">
           <div class="donut-wrap">
-            <svg class="donut" id="skills-donut" viewBox="0 0 220 220" role="img" aria-labelledby="ring-title ring-desc"><title id="ring-title">技能伤害环形图</title><desc id="ring-desc">记录中伤害最高的五项及其余伤害，占比见列表。</desc></svg>
+            <svg class="donut" id="skills-donut" viewBox="0 0 220 220" role="img" aria-labelledby="ring-title ring-desc"><title id="ring-title">技能伤害环形图</title><desc id="ring-desc">演示中伤害最高的五项技能及其他伤害，占比见列表。</desc></svg>
             <div class="donut-center" aria-live="polite"><span id="donut-label">总 DPS</span><strong id="donut-value">—</strong></div>
           </div>
           <div class="skill-table">

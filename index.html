@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F5F9FF">
-  <meta name="description" content="YYLOGS 游戏副本战斗日志分析。查看真实战斗的 Buff、DPS 和技能伤害占比。">
+  <meta name="description" content="YYLOGS 游戏副本战斗日志分析。通过虚构战斗演示查看 Buff、DPS 和技能伤害占比。">
   <title>YYLOGS — 副本战斗日志分析</title>
   <link rel="icon" href="assets/yylogs.ico" type="image/x-icon">
-  <link rel="stylesheet" href="styles.css?v=home-download-2">
-  <script src="sample-data.js" defer></script>
-  <script src="report-layout.js" defer></script>
-  <script src="dashboard.js" defer></script>
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=combat-demo-2">
+  <script src="sample-data.js?v=combat-demo-2" defer></script>
+  <script src="report-layout.js?v=combat-demo-2" defer></script>
+  <script src="dashboard.js?v=combat-demo-2" defer></script>
+  <script src="site.js?v=combat-demo-2" defer></script>
   <script src="download.js" defer></script>
 </head>
 <body>
@@ -81,13 +81,14 @@
             <circle cx="334" cy="146" r="102" fill="none" stroke="#b3d5f2"/><circle cx="334" cy="146" r="130" fill="none" stroke="#bad9f2" stroke-dasharray="3 7"/>
           </g>
           <path d="M32 217C80 211 109 177 144 183s44 18 74-24 46-61 81-25 45 42 76 4 35-61 70-69c23-6 50 6 76-18v192H32Z" fill="url(#hero-fill)"/>
-          <path d="M32 217C80 211 109 177 144 183s44 18 74-24 46-61 81-25 45 42 76 4 35-61 70-69c23-6 50 6 76-18" fill="none" stroke="url(#hero-stroke)" stroke-width="2.5" stroke-linecap="round"/>
+          <path class="hero-main-curve" pathLength="1" d="M32 217C80 211 109 177 144 183s44 18 74-24 46-61 81-25 45 42 76 4 35-61 70-69c23-6 50 6 76-18" fill="none" stroke="url(#hero-stroke)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle class="hero-trace-dot" r="4" fill="#f8fcff" stroke="#5b9bd5" stroke-width="2" opacity="0"/>
           <path d="M38 233c49-2 64-18 111-17s57-50 97-47 52 35 98 16 37-55 75-61c20-3 60 10 97-24" fill="none" stroke="#6bbccf" stroke-opacity=".48" stroke-width="1.5" stroke-dasharray="4 6" stroke-linecap="round"/>
           <path d="M401 95v126" stroke="#76a9d6" stroke-dasharray="3 5"/>
           <circle cx="401" cy="102" r="11" fill="#d6eafc"/><circle cx="401" cy="102" r="5" fill="#f8fcff" stroke="#5b9bd5" stroke-width="2"/>
         </svg>
         <div class="hero-badge glass" data-surface><svg class="icon"><use href="#i-wave"/></svg><div><span>COMBAT SIGNAL</span><strong>战斗节奏</strong></div><b></b></div>
-        <div class="hero-stamp glass" data-surface><span>COMBAT DURATION</span><strong>01:45</strong></div>
+        <div class="hero-stamp glass" data-surface><span>COMBAT DURATION</span><strong id="hero-duration">01:50</strong></div>
       </div>
     </header>
     <div class="shell report" id="report-content"></div>

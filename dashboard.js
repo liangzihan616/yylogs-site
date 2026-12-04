@@ -15,14 +15,28 @@ const formatted = (value) => new Intl.NumberFormat("zh-CN", { maximumFractionDig
 const stats = document.querySelectorAll(".stat-value");
 stats[0].innerHTML = `${formatted(combat.totalDamage / 10000)} <small>万</small>`;
 stats[1].textContent = clock(combat.battleSeconds);
-stats[2].innerHTML = `${combat.bossHp} <small>%</small>`;
 stats[3].innerHTML = `${combat.players.length} <small>人</small>`;
-const hpPoints = combat.hpTrend.map((hp, i) => `${1 + i * 100 / (combat.hpTrend.length - 1)},${40 - hp * .36}`);
-byId("hp-trend").innerHTML = `<path d="M${hpPoints.join(" L")} L101 42 H1Z"/><polyline points="${hpPoints.join(" ")}"/>`;
+const heroDuration = byId("hero-duration");
+if (heroDuration) heroDuration.textContent = clock(combat.battleSeconds);
+const hpY = (hp) => 40 - hp * .36;
+const hpPoints = combat.hpTrend.map((hp, i) => `${1 + i * 100 / (combat.hpTrend.length - 1)},${hpY(hp)}`);
+const hpTrend = byId("hp-trend");
+hpTrend.innerHTML = `<path d="M${hpPoints.join(" L")} L101 42 H1Z"/><polyline points="${hpPoints.join(" ")}"/><circle class="hp-marker" r="3.1" fill="#fff" stroke="#4c8ac1" stroke-width="1.6"/>`;
+const hpMarker = hpTrend.querySelector(".hp-marker");
+const hpValue = byId("replay-hp");
+function hpAt(progress) {
+  const last = combat.hpTrend.length - 1;
+  const index = progress * last;
+  const start = Math.floor(index);
+  const a = combat.hpTrend[start];
+  const b = combat.hpTrend[Math.min(start + 1, last)];
+  return a + (b - a) * (index - start);
+}
 
 const picker = byId("player-picker");
 const replay = byId("replay-clock");
 const replayToggle = byId("replay-toggle");
+const replayBar = replayToggle.closest(".replay-bar");
 const replayTime = byId("replay-time");
 const reference = document.querySelector(".timeline-reference");
 const timeline = byId("buff-timeline");
@@ -32,6 +46,8 @@ let frame = null;
 let lastFrame = 0;
 let lastPaint = 0;
 let ranges = [];
+let plotMarker;
+let plotTimeX;
 replay.max = combat.seconds;
 replay.value = snapshot;
 byId("replay-end").textContent = ` / ${clock(combat.seconds)}`;
@@ -49,6 +65,12 @@ function setText(node, value) {
 }
 function paintSnapshot() {
   const time = clock(snapshot);
+  const progress = snapshot / combat.seconds;
+  const hp = hpAt(progress);
+  hpMarker.setAttribute("cx", 1 + 100 * progress);
+  hpMarker.setAttribute("cy", hpY(hp));
+  setText(hpValue, hp > 0 && hp < .5 ? "<1" : String(Math.round(hp)));
+  plotMarker?.setAttribute("transform", `translate(${plotTimeX(snapshot)},0)`);
   setText(replayTime, time);
   setText(reference, `快照 ${time}`);
   replay.setAttribute("aria-valuetext", `战斗时间 ${exact(snapshot)}`);
@@ -60,19 +82,17 @@ function paintSnapshot() {
   }
   combat.boss.forEach(({ spans }, i) => {
     const { row, status, ring, time: remaining } = bossRows[i];
-    const span = spans.find(([a, b]) => a <= snapshot && (snapshot < b || (snapshot === b && b === combat.seconds)));
+    const span = spans.find(([a, b]) => a <= snapshot && snapshot < b);
     row.classList.toggle("is-active", Boolean(span));
-    setText(status, span ? "观测中" : "此时未观测到");
+    setText(status, span ? "生效中" : "此时未生效");
     if (!span) {
       ring.style.setProperty("--remaining", "0%");
       setText(remaining, "—");
-      remaining.removeAttribute("title");
       return;
     }
     const [a, b, truncated] = span;
     ring.style.setProperty("--remaining", `${100 * (b - snapshot) / (b - a)}%`);
-    setText(remaining, truncated ? "≥ " + (b - snapshot).toFixed(1) + " 秒" : (b - snapshot).toFixed(1) + " 秒");
-    remaining.title = truncated ? "观测到记录结束，实际结束时间未知" : "到此次观测区间结束的时间";
+    setText(remaining, `${truncated ? "≥ " : ""}${(b - snapshot).toFixed(1)} 秒`);
   });
 }
 function renderBuffs() {
@@ -80,7 +100,7 @@ function renderBuffs() {
   const axis = `<div class="timeline-axis"><span class="axis-title">Buff 名称</span><div class="timeline-ticks" aria-hidden="true">${axisTimes(4).map((t) => `<span>${clock(t)}</span>`).join("")}</div></div>`;
   const rows = player.buffs.map(([name, glyph, tone, spans]) => {
     const chunks = spans.map(([start, end, truncated]) => {
-      const time = `${exact(start)}–${exact(end)}${truncated ? " · 记录结束时仍在观测" : ""}`;
+      const time = `${exact(start)}–${exact(end)}${truncated ? " · 持续至演示结束" : ""}`;
       return `<span class="buff-range ${tone}" data-start="${start}" data-end="${end}" style="--position:${percent(start)};--length:${percent(end - start)}" title="${time}"><span class="sr-only">${time}</span></span>`;
     }).join("");
     return `<div class="buff-row"><div class="buff-label"><span class="effect-icon ${tone}">${icon(glyph)}</span><span>${name}</span></div><div class="buff-track"><div class="track-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>${chunks}</div></div>`;
@@ -96,8 +116,9 @@ function setPlaying(playing) {
   frame = null;
   lastFrame = 0;
   lastPaint = 0;
+  replayBar.classList.toggle("is-playing", playing);
   replayToggle.innerHTML = icon(playing ? "pause" : "play");
-  replayToggle.setAttribute("aria-label", playing ? "暂停战斗快照" : "以 4 倍速播放战斗快照");
+  replayToggle.setAttribute("aria-label", playing ? "暂停战斗回放" : "以 4 倍速播放战斗");
   if (playing) frame = requestAnimationFrame(replayFrame);
 }
 function replayFrame(now) {
@@ -111,8 +132,13 @@ function replayFrame(now) {
   if (snapshot < combat.seconds) frame = requestAnimationFrame(replayFrame);
   else setPlaying(false);
 }
+function pauseReplay() {
+  setPlaying(false);
+  replay.value = snapshot;
+  paintSnapshot();
+}
 replayToggle.addEventListener("click", () => {
-  if (frame !== null) return setPlaying(false);
+  if (frame !== null) return pauseReplay();
   if (snapshot >= combat.seconds) {
     snapshot = 0;
     replay.value = snapshot;
@@ -126,7 +152,7 @@ replay.addEventListener("input", () => {
   paintSnapshot();
 });
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden && frame !== null) setPlaying(false);
+  if (document.hidden && frame !== null) pauseReplay();
 });
 picker.addEventListener("change", renderBuffs);
 renderBuffs();
@@ -224,7 +250,9 @@ function drawChart() {
   const lines = series.map(({ path, color, style, index }) =>
     `<path class="curve" d="${path}" stroke="${color}" stroke-width="${index === 0 ? 2.5 : 2.15}" stroke-dasharray="${style}"/>`
   ).join("");
-  graph.innerHTML = `<defs>${gradients}</defs>${horizontal}${vertical}${fills}${lines}<g class="chart-cursor"></g>`;
+  graph.innerHTML = `<defs>${gradients}</defs>${horizontal}${vertical}${fills}${lines}<line class="replay-plot-marker" y1="${top}" y2="${bottom}" transform="translate(${timeX(snapshot)},0)"/><g class="chart-cursor"></g>`;
+  plotMarker = graph.querySelector(".replay-plot-marker");
+  plotTimeX = timeX;
   cursorNode = graph.querySelector(".chart-cursor");
   renderCursor();
 }

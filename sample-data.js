@@ -1,2 +1,86 @@
-/* Anonymized aggregates from one saved YYLOGS encounter. */
-const combat = {"seconds":105.145,"battleSeconds":105.253,"snapshot":60,"totalDamage":41735329.33,"teamDps":396525.42,"bossHp":0.0,"hpTrend":[99.9618,98.3025,93.1362,88.1219,82.4858,77.5381,71.4603,67.2143,60.8805,52.6607,44.3655,38.0477,34.1282,32.3943,28.1954,20.5603,16.0943,10.0029,4.6077,0.0],"times":[2.5,7.5,12.5,17.5,22.5,27.5,32.5,37.5,42.5,47.5,52.5,57.5,62.5,67.5,72.5,77.5,82.5,87.5,92.5,97.5,102.5,105.073],"players":[{"name":"队员 1","color":"#397cb7","style":"","values":[45.035,179.346,169.927,106.56,195.472,127.3,162.912,90.3,141.468,250.717,167.62,149.159,148.814,113.135,121.808,221.75,166.422,108.398,145.146,128.072,153.381,0.0],"buffs":[["飞隼","layers","blue",[[0.67,105.145,true]]],["开物·火","layers","cyan",[[0.717,40.731,false],[40.772,80.786,false],[80.835,105.145,true]]],["火·特殊","layers","blue",[[0.717,40.731,false],[40.772,80.786,false],[80.835,105.145,true]]],["爆燃","layers","cyan",[[2.277,105.145,true]]]]},{"name":"队员 2","color":"#30858b","style":"7 4","values":[5.717,83.775,31.653,124.068,51.629,57.427,110.786,56.34,167.783,104.571,238.406,112.773,25.686,105.714,37.149,126.192,72.339,145.265,37.519,131.163,73.783,183.386],"buffs":[["易水","layers","blue",[[2.582,105.145,true]]],["开物·火","layers","cyan",[[2.649,42.673,false],[42.757,82.765,false],[82.843,105.145,true]]],["火·特殊","layers","blue",[[2.649,42.673,false],[42.757,82.765,false],[82.843,105.145,true]]],["春雷","layers","cyan",[[3.926,105.145,true]]]]},{"name":"队员 3","color":"#6c8fc1","style":"2 4","values":[36.832,186.371,48.884,33.514,121.777,120.521,54.641,19.685,121.414,176.786,76.803,136.58,52.86,53.445,69.236,79.557,96.146,95.32,89.272,49.677,72.007,0.0],"buffs":[["开物·火","layers","blue",[[0.032,40.033,false],[40.089,80.092,false],[80.199,105.145,true]]],["火·特殊","layers","cyan",[[0.032,40.033,false],[40.089,80.092,false],[80.199,105.145,true]]],["月引","layers","blue",[[5.947,105.145,true]]],["爆燃","layers","cyan",[[5.452,17.461,false],[20.858,54.26,false],[55.225,68.15,false],[68.592,105.145,true]]]]},{"name":"队员 4","color":"#717cca","style":"10 4","values":[16.964,13.056,92.053,84.624,7.123,17.627,91.381,74.478,38.998,59.705,118.592,94.628,13.541,36.164,79.333,77.029,47.025,49.065,102.918,69.724,40.325,0.0],"buffs":[["酣饮","layers","blue",[[0,105.145,true]]],["易水","layers","cyan",[[1.505,105.145,true]]],["倾觞","layers","blue",[[3.284,105.145,true]]],["养心","layers","cyan",[[10.31,105.145,true]]]]},{"name":"队员 5","color":"#3f879f","style":"10 3 2 3","values":[0.0,0.0,0.0,11.829,25.171,61.921,46.907,0.0,0.0,8.5,0.0,34.782,9.876,64.457,44.999,18.388,3.768,0.0,0.0,0.0,0.0,0.0],"buffs":[["凝心","layers","blue",[[10.31,105.145,true]]],["易水","layers","cyan",[[10.31,105.145,true]]],["养心","layers","blue",[[10.31,105.145,true]]],["开物·毒","layers","cyan",[[17.179,57.193,false],[57.247,97.252,false],[97.298,105.145,true]]]]}],"boss":[{"name":"真气失衡","spans":[[13.162,52.576,false],[56.158,79.894,false],[83.636,98.637,false]]},{"name":"离猎","spans":[[24.525,105.145,true]]},{"name":"步乱","spans":[[4.611,24.658,false],[26.854,46.865,false],[48.853,85.473,false],[87.003,105.145,true]]},{"name":"暗灼","spans":[[7.196,105.145,true]]},{"name":"气竭层数标记","spans":[[45.888,55.014,false]]}],"skills":[{"name":"爆血","icon":"zap","share":21.92674443117666,"color":"#3976ad"},{"name":"无以为家","icon":"zap","share":17.67336239624541,"color":"#558ac1"},{"name":"不谢花","icon":"zap","share":13.047804072092354,"color":"#73a3d2"},{"name":"饮龙·酩酊","icon":"zap","share":6.0703270840026065,"color":"#8cb4dc"},{"name":"碧血·酩酊","icon":"zap","share":4.631421462264583,"color":"#9fc5e7"},{"name":"其他伤害","icon":"layers","share":36.65034055421839,"color":"#bddaf2"}]};
+/* Fictional encounter. Only the skill and effect names are taken from the game. */
+const combat = (() => {
+  const seconds = 110;
+  const bucketSeconds = 5;
+  const times = Array.from({ length: seconds / bucketSeconds }, (_, i) => (i + .5) * bucketSeconds);
+  // Each DPS value is the average over one 5-second bucket, in thousands.
+  const players = [
+    {
+      name: "队员 1", color: "#397cb7", style: "",
+      values: [82, 116, 148, 223, 184, 116, 93, 141, 236, 202, 150, 109, 88, 72, 122, 172, 245, 216, 167, 142, 204, 156],
+      buffs: [
+        ["飞隼", "layers", "blue", [[2, 18, false], [21, 52, false], [54, 67, false], [72, 97, false], [101, 110, true]]],
+        ["开物·火", "layers", "cyan", [[3, 33, false], [39, 69, false], [76, 106, false]]],
+        ["火·特殊", "layers", "blue", [[3, 43, false], [44, 84, false], [86, 110, true]]],
+        ["月引", "layers", "cyan", [[14, 19, false], [40, 45, false], [80, 85, false], [102, 107, false]]]
+      ]
+    },
+    {
+      name: "队员 2", color: "#30858b", style: "7 4",
+      values: [56, 76, 124, 178, 137, 92, 102, 155, 176, 198, 143, 81, 74, 55, 108, 138, 176, 193, 136, 101, 159, 124],
+      buffs: [
+        ["易水", "layers", "blue", [[5, 29, false], [32, 47, false], [49, 57, false], [68, 92, false], [97, 110, true]]],
+        ["开物·火", "layers", "cyan", [[1, 31, false], [34, 64, false], [71, 101, false]]],
+        ["春雷", "layers", "blue", [[8, 20, false], [29, 41, false], [46, 58, false], [75, 87, false], [94, 106, false]]],
+        ["火·特殊", "layers", "cyan", [[1, 41, false], [45, 85, false], [90, 110, true]]]
+      ]
+    },
+    {
+      name: "队员 3", color: "#6c8fc1", style: "2 4",
+      values: [29, 53, 86, 93, 118, 79, 71, 110, 166, 105, 104, 72, 63, 59, 70, 121, 133, 152, 98, 89, 118, 98],
+      buffs: [
+        ["开物·火", "layers", "blue", [[4, 34, false], [38, 68, false], [76, 106, false]]],
+        ["火·特殊", "layers", "cyan", [[4, 44, false], [48, 88, false], [92, 110, true]]],
+        ["月引", "layers", "blue", [[11, 16, false], [36, 41, false], [54, 59, false], [80, 85, false], [100, 105, false]]],
+        ["春雷", "layers", "cyan", [[14, 26, false], [36, 48, false], [58, 70, false], [83, 95, false], [98, 110, false]]]
+      ]
+    },
+    {
+      name: "队员 4", color: "#717cca", style: "10 4",
+      values: [38, 58, 72, 105, 88, 54, 62, 75, 112, 87, 67, 58, 48, 62, 70, 102, 84, 119, 89, 67, 105, 79],
+      buffs: [
+        ["酣饮", "layers", "blue", [[8, 18, false], [31, 41, false], [56, 66, false], [80, 90, false], [98, 108, false]]],
+        ["倾觞", "layers", "cyan", [[15, 25, false], [38, 52, false], [63, 72, false], [86, 96, false], [102, 110, true]]],
+        ["易水", "layers", "blue", [[3, 22, false], [27, 47, false], [59, 67, false], [75, 96, false], [100, 110, true]]],
+        ["养心", "layers", "cyan", [[6, 12, false], [22, 28, false], [33, 39, false], [63, 69, false], [82, 88, false]]]
+      ]
+    },
+    {
+      name: "队员 5", color: "#3f879f", style: "10 3 2 3",
+      values: [12, 19, 34, 37, 23, 16, 31, 25, 54, 47, 28, 22, 11, 16, 24, 28, 38, 51, 31, 20, 43, 35],
+      buffs: [
+        ["凝心", "layers", "blue", [[5, 20, false], [24, 38, false], [41, 53, false], [57, 74, false], [79, 98, false], [101, 110, true]]],
+        ["养心", "layers", "cyan", [[9, 15, false], [26, 32, false], [35, 41, false], [49, 55, false], [69, 75, false], [82, 88, false], [97, 103, false]]],
+        ["易水", "layers", "blue", [[3, 20, false], [26, 43, false], [48, 56, false], [62, 78, false], [84, 110, true]]],
+        ["开物·毒", "layers", "cyan", [[6, 36, false], [41, 71, false], [79, 109, false]]]
+      ]
+    }
+  ];
+  const boss = [
+    { name: "真气失衡", spans: [[12, 27, false], [42, 57, false], [73, 88, false], [97, 110, true]] },
+    { name: "离猎", spans: [[19, 39, false], [47, 67, false], [78, 98, false]] },
+    { name: "步乱", spans: [[24, 44, false], [51, 71, false], [83, 103, false]] },
+    { name: "暗灼", spans: [[10, 13.9, false], [32, 35.9, false], [43, 46.9, false], [65, 68.9, false], [82, 85.9, false], [103, 106.9, false]] },
+    { name: "气竭层数标记", spans: [[16, 17.8, false], [45, 47, false], [81, 82.6, false], [105, 106.8, false]] }
+  ];
+  const skills = [
+    { name: "爆血", icon: "zap", share: 23.5, color: "#3976ad" },
+    { name: "无以为家", icon: "zap", share: 18.5, color: "#558ac1" },
+    { name: "不谢花", icon: "zap", share: 15.5, color: "#73a3d2" },
+    { name: "饮龙·酩酊", icon: "zap", share: 8.5, color: "#8cb4dc" },
+    { name: "碧血·酩酊", icon: "zap", share: 6.5, color: "#9fc5e7" },
+    { name: "其他伤害", icon: "layers", share: 27.5, color: "#bddaf2" }
+  ];
+
+  // Totals and the target's remaining HP use the same damage as the DPS chart.
+  const damageByBucket = times.map((_, index) =>
+    bucketSeconds * 1000 * players.reduce((sum, player) => sum + player.values[index], 0));
+  const totalDamage = damageByBucket.reduce((sum, damage) => sum + damage, 0);
+  let remaining = totalDamage;
+  const hpTrend = [100, ...damageByBucket.map((damage) => (remaining -= damage) * 100 / totalDamage)];
+
+  return {
+    seconds, battleSeconds: seconds, snapshot: 34, totalDamage, teamDps: totalDamage / seconds,
+    bossHp: hpTrend.at(-1), hpTrend, times, players, boss, skills
+  };
+})();
